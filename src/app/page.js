@@ -46,8 +46,8 @@ export default function App() {
       tags: ['React.js', 'Next.js', 'SVG Math', 'REST API', 'Bootstrap 5'],
       icon: 'bi-pie-chart-fill',
       accent: 'bg-primary',
-      liveLink: 'https://your-astrochart-demo.vercel.app',
-      repoLink: 'https://github.com/your-username/astrochart-wheel-engine'
+      liveLink: 'https://astrocharttelugu.onrender.com/',
+      repoLink: 'https://github.com/SwathiB18/AstrochartTelugu'
     },
     {
       id: 2,
@@ -118,8 +118,8 @@ export default function App() {
       tags: ['React.js', 'Next.js', 'Bootstrap 5', 'Vercel'],
       icon: 'bi-window-sidebar',
       accent: 'bg-primary',
-      liveLink: 'https://your-portfolio.vercel.app',
-      repoLink: 'https://github.com/your-username/personal-portfolio'
+      liveLink: 'https://swathi-personal-website.vercel.app',
+      repoLink: 'https://github.com/SwathiB18/My_Personal_website'
     }
   ];
   const skillGroups = {
@@ -629,7 +629,7 @@ export default function App() {
             <div className="col-lg-4">
               <div className="d-flex flex-column gap-3 h-100">
                 <a
-                  href="mailto:developer@example.com"
+                  href="mailto:swathibommaraju27@gmail.com"
                   className={`card ${cardClass} p-4 rounded-4 text-decoration-none hover-card`}
                 >
                   <div className="d-flex align-items-center gap-3">
@@ -638,13 +638,13 @@ export default function App() {
                     </div>
                     <div>
                       <div className="fw-bold">Email</div>
-                      <div className={`small ${textMuted}`}>developer@example.com</div>
+                      <div className={`small ${textMuted}`}>swathibommaraju27@gmail.com</div>
                     </div>
                   </div>
                 </a>
 
                 <a
-                  href="https://linkedin.com"
+                  href="https://www.linkedin.com/in/swathi-ind/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`card ${cardClass} p-4 rounded-4 text-decoration-none hover-card`}
@@ -661,7 +661,7 @@ export default function App() {
                 </a>
 
                 <a
-                  href="https://github.com"
+                  href="https://github.com/SwathiB18"
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`card ${cardClass} p-4 rounded-4 text-decoration-none hover-card`}
@@ -757,7 +757,7 @@ export default function App() {
       {/* Footer */}
       <footer className={`py-4 text-center small border-top ${darkMode ? 'border-dark-border text-dark-muted' : 'border-light-border text-secondary'}`}>
         <div className="container">
-          © {new Date().getFullYear()} Swathi Bommaraju • Built with React.js & Bootstrap 5
+          © {new Date().getFullYear()} Swathi Bommaraju |<span>All rights reserved </span>
         </div>
       </footer>
     </div>
