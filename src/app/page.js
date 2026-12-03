@@ -260,7 +260,7 @@ export default function App() {
               <i className="bi bi-terminal-fill fs-5"></i>
             </span>
             <span className={darkMode ? 'text-white' : 'text-dark'}>
-              Swathi<span className="text-gradient-brand">Bommaraju</span>
+              Swathi<span className="text-gradient-brand " style={{marginLeft: '0.5rem'}}>Bommaraju</span>
             </span>
           </a>
 
@@ -588,13 +588,14 @@ export default function App() {
 
                     <div className="d-flex gap-2">
                       <a
-                        href="#contact"
+                        href={project.liveLink}
+                        target="_blank"
                         className="btn btn-sm btn-primary bg-gradient-brand border-0 rounded-pill px-3 py-2 fw-semibold d-inline-flex align-items-center gap-1 text-white"
                       >
                         <i className="bi bi-box-arrow-up-right"></i> Live Demo
                       </a>
                       <a
-                        href="https://github.com"
+                        href={project.repoLink}
                         target="_blank"
                         rel="noopener noreferrer"
                         className={`btn btn-sm ${
@@ -757,7 +758,7 @@ export default function App() {
       {/* Footer */}
       <footer className={`py-4 text-center small border-top ${darkMode ? 'border-dark-border text-dark-muted' : 'border-light-border text-secondary'}`}>
         <div className="container">
-          © {new Date().getFullYear()} Swathi Bommaraju |<span>All rights reserved </span>
+          © {new Date().getFullYear()} Swathi Bommaraju |<span style={{marginLeft:'0.5rem'}}>All rights reserved </span>
         </div>
       </footer>
     </div>
