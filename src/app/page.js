@@ -1,12 +1,9 @@
-"use client";
+'use client';
 
 import React, { useState } from 'react';
 
 export default function App() {
   const [darkMode, setDarkMode] = useState(true);
- 
-
-
   const [activeProjectFilter, setActiveProjectFilter] = useState('all');
   const [activeSkillCategory, setActiveSkillCategory] = useState('core');
   const [formSubmitted, setFormSubmitted] = useState(false);
@@ -42,23 +39,27 @@ export default function App() {
   const projects = [
     {
       id: 1,
-      title: 'Interactive Data Visualization & Chart Engine',
+      title: 'AstroChart Wheel & Planetary UI Engine',
       category: 'ui',
-      desc: 'Dynamic React application rendering real-time geometric SVG visualizations, interactive coordinate calculations, and responsive data overlays powered by external REST APIs.',
-      architecture: 'Modular SVG geometry components, memoized math helpers, and asynchronous API data caching.',
-      tags: ['React.js', 'SVG Math', 'REST API', 'Bootstrap 5'],
+      desc: 'Interactive chart wheel web application built with React and Next.js that computes real-time planetary positions via a REST API, renders multi-ring SVG wheels, and presents bilingual UI states with accessible severity contrast.',
+      architecture: 'Dynamic SVG radial coordinate math, memoized calculations, and asynchronous REST API state updates.',
+      tags: ['React.js', 'Next.js', 'SVG Math', 'REST API', 'Bootstrap 5'],
       icon: 'bi-pie-chart-fill',
-      accent: 'bg-primary'
+      accent: 'bg-primary',
+      liveLink: 'https://your-astrochart-demo.vercel.app',
+      repoLink: 'https://github.com/your-username/astrochart-wheel-engine'
     },
     {
       id: 2,
       title: 'Interactive Learning & Quiz SPA',
       category: 'webapps',
-      desc: 'Single-page learning platform featuring spaced-repetition flashcards, Web Audio API pronunciation playback, real-time score tracking, and persistent local state.',
+      desc: 'Single-page learning platform featuring interactive vocabulary flashcards, Web Audio API pronunciation playback, real-time score tracking, and persistent local state.',
       architecture: 'Custom React hooks for quiz progression, LocalStorage state sync, and accessible keyboard navigation.',
       tags: ['React Hooks', 'Web Audio API', 'LocalStorage', 'CSS3'],
       icon: 'bi-ui-checks-grid',
-      accent: 'bg-success'
+      accent: 'bg-success',
+      liveLink: 'https://your-quiz-spa-demo.vercel.app',
+      repoLink: 'https://github.com/your-username/interactive-quiz-spa'
     },
     {
       id: 3,
@@ -68,7 +69,9 @@ export default function App() {
       architecture: 'Context API state management, debounced search filtering, and mobile-first Bootstrap grid layout.',
       tags: ['React.js', 'TypeScript', 'Context API', 'Bootstrap 5'],
       icon: 'bi-kanban-fill',
-      accent: 'bg-info'
+      accent: 'bg-info',
+      liveLink: 'https://your-dashboard-demo.vercel.app',
+      repoLink: 'https://github.com/your-username/task-analytics-dashboard'
     },
     {
       id: 4,
@@ -78,7 +81,9 @@ export default function App() {
       architecture: 'Optimized date-interval calculations, custom notification triggers, and clean component composition.',
       tags: ['React.js', 'JavaScript ES6+', 'REST APIs', 'Vercel'],
       icon: 'bi-calendar2-range-fill',
-      accent: 'bg-indigo'
+      accent: 'bg-indigo',
+      liveLink: 'https://your-schedule-tracker-demo.vercel.app',
+      repoLink: 'https://github.com/your-username/event-schedule-tracker'
     },
     {
       id: 5,
@@ -88,20 +93,35 @@ export default function App() {
       architecture: 'Reducer-driven cart state, lazy-loaded product cards, and zero-CLS responsive layout.',
       tags: ['React.js', 'Bootstrap 5', 'Tailwind CSS', 'ES6+'],
       icon: 'bi-bag-check-fill',
-      accent: 'bg-warning text-dark'
+      accent: 'bg-warning text-dark',
+      liveLink: 'https://your-storefront-demo.vercel.app',
+      repoLink: 'https://github.com/your-username/ecommerce-storefront-ui'
     },
     {
       id: 6,
-      title: 'Design System & Accessible UI Kit',
+      title: 'Sruthi & Tanpura Web Audio Studio',
       category: 'ui',
-      desc: 'Reusable library of accessible form controls, modals, data tables, and dark/light theme tokens built for rapid front-end prototyping.',
-      architecture: 'ARIA-compliant interactive primitives, CSS custom properties, and strict prop interfaces.',
-      tags: ['React.js', 'TypeScript', 'HTML5', 'CSS3'],
-      icon: 'bi-layers-fill',
-      accent: 'bg-danger'
+      desc: 'Browser-based pitch converter and drone synthesizer that maps musical notes to sruthi equivalents and generates harmonic tanpura tones with real-time frequency and volume controls.',
+      architecture: 'Web Audio API oscillator & gain nodes, pitch-to-frequency math utilities, and responsive control panels.',
+      tags: ['React.js', 'Web Audio API', 'JavaScript ES6+', 'Bootstrap 5'],
+      icon: 'bi-soundwave',
+      accent: 'bg-danger',
+      liveLink: 'https://your-sruthi-studio-demo.vercel.app',
+      repoLink: 'https://github.com/your-username/sruthi-tanpura-studio'
+    },
+    {
+      id: 7,
+      title: 'Developer Portfolio & Theme System',
+      category: 'ui',
+      desc: 'Responsive personal portfolio built with React, Next.js App Router, and Bootstrap 5, featuring dynamic dark/light contrast theming, project category filtering, and a contact form.',
+      architecture: 'Client-state theme tokens, responsive Bootstrap grid layout, and filterable project views.',
+      tags: ['React.js', 'Next.js', 'Bootstrap 5', 'Vercel'],
+      icon: 'bi-window-sidebar',
+      accent: 'bg-primary',
+      liveLink: 'https://your-portfolio.vercel.app',
+      repoLink: 'https://github.com/your-username/personal-portfolio'
     }
   ];
-
   const skillGroups = {
     core: [
       { name: 'React.js', detail: 'Hooks, Context API, Custom Hooks, Component Lifecycle, Performance Tuning', icon: 'bi-code-slash', color: 'text-info' },
@@ -127,7 +147,6 @@ export default function App() {
     ? projects
     : projects.filter((p) => p.category === activeProjectFilter);
 
-  // High-contrast theme classes
   const bgMain = darkMode ? 'bg-dark-main text-white' : 'bg-light-main text-dark';
   const bgSectionAlt = darkMode
     ? 'bg-dark-surface border-top border-bottom border-dark-subtle'
@@ -151,7 +170,6 @@ export default function App() {
       className={`min-vh-100 ${bgMain}`}
       style={{ transition: 'background-color 0.25s ease, color 0.25s ease', fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif' }}
     >
-      {/* Bootstrap 5 & Bootstrap Icons CDN */}
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
 
@@ -242,12 +260,13 @@ export default function App() {
               <i className="bi bi-terminal-fill fs-5"></i>
             </span>
             <span className={darkMode ? 'text-white' : 'text-dark'}>
-              Dev<span className="text-gradient-brand">Portfolio</span>
+              Swathi<span className="text-gradient-brand">Bommaraju</span>
             </span>
           </a>
 
           <div className="d-flex align-items-center gap-2 order-lg-3">
             <button
+              type="button"
               onClick={toggleTheme}
               className={`btn btn-sm ${darkMode ? 'btn-outline-light' : 'btn-outline-dark'} rounded-pill px-3 py-2 d-flex align-items-center gap-2 fw-semibold`}
               aria-label="Toggle color theme"
@@ -282,7 +301,7 @@ export default function App() {
           <div className="alert alert-info d-flex align-items-center justify-content-between mb-0 shadow-sm" role="alert">
             <div className="d-flex align-items-center gap-2">
               <i className="bi bi-file-earmark-person-fill fs-5"></i>
-              <span><strong>Resume Ready:</strong> Attach your PDF link (`resume.pdf`) here for instant recruiter downloads.</span>
+              <span><strong>Resume Ready:</strong> Link your PDF resume in `public/resume.pdf` for direct recruiter downloads.</span>
             </div>
             <button type="button" className="btn-close" onClick={() => setResumeToast(false)} aria-label="Close"></button>
           </div>
@@ -329,7 +348,6 @@ export default function App() {
                 </a>
               </div>
 
-              {/* Key Engineering Highlights */}
               <div className={`row g-3 pt-3 border-top ${darkMode ? 'border-dark-border' : 'border-light-border'}`}>
                 <div className="col-4">
                   <div className="h4 fw-bold mb-0 text-gradient-brand">2+ Yrs</div>
@@ -401,7 +419,7 @@ export default function App() {
         <div className="container py-3">
           <div className="row justify-content-center text-center mb-5">
             <div className="col-lg-8">
-              <span className="text-uppercase text-gradient-brand fw-bold small tracking-wider">About & Engineering Focus</span>
+              <span className="text-uppercase text-gradient-brand fw-bold small">About & Engineering Focus</span>
               <h2 className="fw-bold fs-1 mt-1 mb-3">How I Build Front-End Software</h2>
               <p className={textMuted}>
                 With 2 years of hands-on experience building React applications, I prioritize maintainability, predictable state, and responsive interfaces that perform reliably across desktop and mobile viewports.
@@ -457,42 +475,26 @@ export default function App() {
             <h2 className="fw-bold fs-1 mt-1 mb-3">Skills & Technologies</h2>
 
             <div className="d-flex justify-content-center gap-2 mt-4 flex-wrap">
-              <button
-                onClick={() => setActiveSkillCategory('core')}
-                className={`btn btn-sm rounded-pill px-4 py-2 fw-semibold ${
-                  activeSkillCategory === 'core'
-                    ? 'btn-primary bg-gradient-brand border-0 text-white'
-                    : darkMode
-                    ? 'btn-outline-light'
-                    : 'btn-outline-dark'
-                }`}
-              >
-                Core Frontend
-              </button>
-              <button
-                onClick={() => setActiveSkillCategory('styling')}
-                className={`btn btn-sm rounded-pill px-4 py-2 fw-semibold ${
-                  activeSkillCategory === 'styling'
-                    ? 'btn-primary bg-gradient-brand border-0 text-white'
-                    : darkMode
-                    ? 'btn-outline-light'
-                    : 'btn-outline-dark'
-                }`}
-              >
-                Styling & UI
-              </button>
-              <button
-                onClick={() => setActiveSkillCategory('tools')}
-                className={`btn btn-sm rounded-pill px-4 py-2 fw-semibold ${
-                  activeSkillCategory === 'tools'
-                    ? 'btn-primary bg-gradient-brand border-0 text-white'
-                    : darkMode
-                    ? 'btn-outline-light'
-                    : 'btn-outline-dark'
-                }`}
-              >
-                Tools & APIs
-              </button>
+              {[
+                { key: 'core', label: 'Core Frontend' },
+                { key: 'styling', label: 'Styling & UI' },
+                { key: 'tools', label: 'Tools & APIs' }
+              ].map((cat) => (
+                <button
+                  key={cat.key}
+                  type="button"
+                  onClick={() => setActiveSkillCategory(cat.key)}
+                  className={`btn btn-sm rounded-pill px-4 py-2 fw-semibold ${
+                    activeSkillCategory === cat.key
+                      ? 'btn-primary bg-gradient-brand border-0 text-white'
+                      : darkMode
+                      ? 'btn-outline-light'
+                      : 'btn-outline-dark'
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              ))}
             </div>
           </div>
 
@@ -521,7 +523,6 @@ export default function App() {
               <h2 className="fw-bold fs-1 mt-1 mb-0">Featured Frontend Projects</h2>
             </div>
 
-            {/* Category Filter Buttons */}
             <div className="d-flex gap-2 flex-wrap">
               {[
                 { key: 'all', label: 'All Projects' },
@@ -531,6 +532,7 @@ export default function App() {
               ].map((tab) => (
                 <button
                   key={tab.key}
+                  type="button"
                   onClick={() => setActiveProjectFilter(tab.key)}
                   className={`btn btn-sm rounded-pill px-3 py-2 fw-semibold ${
                     activeProjectFilter === tab.key
@@ -624,7 +626,6 @@ export default function App() {
           </div>
 
           <div className="row g-4 justify-content-center">
-            {/* Direct Contact Cards */}
             <div className="col-lg-4">
               <div className="d-flex flex-column gap-3 h-100">
                 <a
@@ -666,105 +667,87 @@ export default function App() {
                   className={`card ${cardClass} p-4 rounded-4 text-decoration-none hover-card`}
                 >
                   <div className="d-flex align-items-center gap-3">
-                    <div className={`p-3 rounded-3 ${darkMode ? 'bg-light bg-opacity-10 text-white' : 'bg-dark bg-opacity-10 text-dark'}`}>
+                    <div className="p-3 rounded-3 bg-success bg-opacity-10 text-success">
                       <i className="bi bi-github fs-4"></i>
                     </div>
                     <div>
                       <div className="fw-bold">GitHub</div>
-                      <div className={`small ${textMuted}`}>Explore Repositories & Commits</div>
+                      <div className={`small ${textMuted}`}>Explore Repositories & Code</div>
                     </div>
                   </div>
                 </a>
               </div>
             </div>
 
-            {/* Interactive Contact Form */}
-            <div className="col-lg-7">
-              <div className={`card ${cardClass} p-4 p-md-5 rounded-4`}>
-                {formSubmitted && (
-                  <div className="alert alert-success d-flex align-items-center gap-2 mb-4" role="alert">
-                    <i className="bi bi-check-circle-fill fs-5"></i>
-                    <span>Thank you! Your message has been received. I will get back to you shortly.</span>
+            <div className="col-lg-6">
+              <div className={`card ${cardClass} p-4 p-md-5 rounded-4 shadow-sm`}>
+                {formSubmitted ? (
+                  <div className="alert alert-success mb-0" role="alert">
+                    <strong>Message sent!</strong> Thank you for reaching out—I will get back to you soon.
                   </div>
+                ) : (
+                  <form onSubmit={handleSubmit}>
+                    <div className="row g-3">
+                      <div className="col-md-6">
+                        <label className="form-label small fw-semibold">Your Name</label>
+                        <input
+                          type="text"
+                          name="name"
+                          className={inputClass}
+                          placeholder="Your Name"
+                          value={formData.name}
+                          onChange={handleInputChange}
+                          required
+                        />
+                      </div>
+                      <div className="col-md-6">
+                        <label className="form-label small fw-semibold">Email Address</label>
+                        <input
+                          type="email"
+                          name="email"
+                          className={inputClass}
+                          placeholder="you@example.com"
+                          value={formData.email}
+                          onChange={handleInputChange}
+                          required
+                        />
+                      </div>
+                      <div className="col-12">
+                        <label className="form-label small fw-semibold">Topic</label>
+                        <select
+                          name="subject"
+                          className={selectClass}
+                          value={formData.subject}
+                          onChange={handleInputChange}
+                        >
+                          <option value="Frontend Developer Opportunity">Frontend Developer Opportunity</option>
+                          <option value="React.js Contract / Freelance">React.js Contract / Freelance</option>
+                          <option value="Technical Collaboration">Technical Collaboration</option>
+                        </select>
+                      </div>
+                      <div className="col-12">
+                        <label className="form-label small fw-semibold">Message</label>
+                        <textarea
+                          name="message"
+                          rows="4"
+                          className={inputClass}
+                          placeholder="Share details about the role or project..."
+                          value={formData.message}
+                          onChange={handleInputChange}
+                          required
+                        ></textarea>
+                      </div>
+                      <div className="col-12">
+                        <button
+                          type="submit"
+                          className="btn btn-primary bg-gradient-brand border-0 w-100 py-2.5 rounded-pill fw-semibold text-white"
+                        >
+                          Send Message
+                        </button>
+                      </div>
+                    </div>
+                  </form>
                 )}
-
-                <form onSubmit={handleSubmit}>
-                  <div className="row g-3">
-                    <div className="col-md-6">
-                      <label htmlFor="contactName" className="form-label small fw-semibold">
-                        Your Name
-                      </label>
-                      <input
-                        id="contactName"
-                        type="text"
-                        name="name"
-                        value={formData.name}
-                        onChange={handleInputChange}
-                        required
-                        className={inputClass}
-                        placeholder="Jane Doe"
-                      />
-                    </div>
-
-                    <div className="col-md-6">
-                      <label htmlFor="contactEmail" className="form-label small fw-semibold">
-                        Email Address
-                      </label>
-                      <input
-                        id="contactEmail"
-                        type="email"
-                        name="email"
-                        value={formData.email}
-                        onChange={handleInputChange}
-                        required
-                        className={inputClass}
-                        placeholder="jane@company.com"
-                      />
-                    </div>
-
-                    <div className="col-12">
-                      <label htmlFor="contactSubject" className="form-label small fw-semibold">
-                        Inquiry Type
-                      </label>
-                      <select
-                        id="contactSubject"
-                        name="subject"
-                        value={formData.subject}
-                        onChange={handleInputChange}
-                        className={selectClass}
-                      >
-                        <option value="Frontend Developer Opportunity">Front-End Developer Role / Interview</option>
-                        <option value="React Project Inquiry">React Web Application Project</option>
-                        <option value="Technical Collaboration">Technical Discussion / Networking</option>
-                      </select>
-                    </div>
-
-                    <div className="col-12">
-                      <label htmlFor="contactMessage" className="form-label small fw-semibold">
-                        Message
-                      </label>
-                      <textarea
-                        id="contactMessage"
-                        name="message"
-                        value={formData.message}
-                        onChange={handleInputChange}
-                        required
-                        rows="4"
-                        className={inputClass}
-                        placeholder="Share details about the role, team, or front-end project..."
-                      ></textarea>
-                    </div>
-
-                    <div className="col-12 text-end pt-2">
-                      <button
-                        type="submit"
-                        className="btn btn-primary bg-gradient-brand border-0 px-4 py-2.5 rounded-pill fw-semibold d-inline-flex align-items-center gap-2 text-white shadow-sm"
-                      >
-                        <i className="bi bi-send-fill"></i> Send Message
-                      </button>
-                    </div>
-                  </div>
-                </form>
               </div>
             </div>
           </div>
@@ -772,46 +755,9 @@ export default function App() {
       </section>
 
       {/* Footer */}
-      <footer
-        className={`py-4 border-top ${
-          darkMode ? 'border-dark-border bg-dark-main text-white' : 'border-light-border bg-white text-dark'
-        }`}
-      >
-        <div className="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
-          <div className="fw-bold">
-            Dev<span className="text-gradient-brand">Portfolio</span>{' '}
-            <span className={`fw-normal small ms-2 ${textMuted}`}>React.js Front-End Engineer</span>
-          </div>
-
-          <div className="d-flex align-items-center gap-2">
-            <a
-              href="https://github.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`btn btn-sm ${darkMode ? 'btn-outline-light' : 'btn-outline-dark'} rounded-circle`}
-              aria-label="GitHub"
-            >
-              <i className="bi bi-github"></i>
-            </a>
-            <a
-              href="https://linkedin.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`btn btn-sm ${darkMode ? 'btn-outline-light' : 'btn-outline-dark'} rounded-circle`}
-              aria-label="LinkedIn"
-            >
-              <i className="bi bi-linkedin"></i>
-            </a>
-            <a
-              href="mailto:developer@example.com"
-              className={`btn btn-sm ${darkMode ? 'btn-outline-light' : 'btn-outline-dark'} rounded-circle`}
-              aria-label="Email"
-            >
-              <i className="bi bi-envelope-fill"></i>
-            </a>
-          </div>
-
-          <div className={`small ${textMuted}`}>© {new Date().getFullYear()} All Rights Reserved.</div>
+      <footer className={`py-4 text-center small border-top ${darkMode ? 'border-dark-border text-dark-muted' : 'border-light-border text-secondary'}`}>
+        <div className="container">
+          © {new Date().getFullYear()} Swathi Bommaraju • Built with React.js & Bootstrap 5
         </div>
       </footer>
     </div>
